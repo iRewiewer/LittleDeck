@@ -1,0 +1,7 @@
+.git
+.env*
+secrets/
+data/
+runtime/
+__pycache__/
+*.py[cod]

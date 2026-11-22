@@ -1,0 +1,48 @@
+name: littledeck
+
+services:
+  web:
+    build: .
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      DATA_DIR: /data
+      STATUS_FILE: /status/docker-status.ndjson
+      STATUS_MAX_AGE: 150
+      EDIT_PASSWORD_FILE: /run/secrets/editor_password
+    ports:
+      - "${LITTLEDECK_PUBLISH:-127.0.0.1:8085}:8080"
+    volumes:
+      - config:/data
+      - type: bind
+        source: ./runtime/status
+        target: /status
+        read_only: true
+        bind:
+          create_host_path: false
+    secrets:
+      - editor_password
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      start_period: 3s
+      retries: 4
+    restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: "${LITTLEDECK_SUBNET:-10.243.219.8/29}"
+
+volumes:
+  config:
+
+secrets:
+  editor_password:
+    file: ./secrets/editor-password

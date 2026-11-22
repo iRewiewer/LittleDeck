@@ -1,0 +1,10 @@
+.env
+secrets/
+data/
+runtime/
+__pycache__/
+*.py[cod]
+seed/*.local.json
+imported-assets/*
+!imported-assets/.gitkeep
+dashboard-backup.json

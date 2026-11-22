@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121a">
+  <meta name="description" content="A dashboard for your local services.">
+  <title>LittleDeck</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href="/" aria-label="LittleDeck home">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>LittleDeck</span>
+      </a>
+      <button type="button" class="button quiet" id="edit-button" data-action="begin-edit" aria-label="Edit dashboard" hidden>Edit dashboard</button>
+    </div>
+  </header>
+  <main class="frame main">
+    <section class="overview" aria-labelledby="dashboard-title">
+      <div class="overview-heading">
+        <div id="dashboard-logo" class="dashboard-logo" hidden></div>
+        <div>
+          <h1 id="dashboard-title">LittleDeck</h1>
+          <p id="dashboard-subtitle" hidden></p>
+        </div>
+      </div>
+      <div class="overview-status">
+        <div class="overview-status-head"><h2>Container status</h2>
+          <button type="button" class="icon-button quiet" id="refresh-button" data-action="refresh" title="Refresh container status" aria-label="Refresh container status"></button>
+        </div>
+        <div class="status-summary" id="status-summary" aria-live="polite"></div>
+      </div>
+    </section>
+    <div class="toolbar" id="toolbar" hidden>
+      <label class="search" id="search-label">
+        <span class="search-icon" aria-hidden="true"></span>
+        <span class="screen-reader">Search shortcuts</span>
+        <input id="search" type="search" placeholder="Search shortcuts…" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div id="search-count" class="search-count" role="status" hidden></div>
+    </div>
+    <section class="editing-bar" id="editing-bar" aria-label="Dashboard editing controls" hidden>
+      <div class="editing-label">
+        <strong>Editing dashboard</strong>
+        <span id="edit-note"></span>
+      </div>
+      <div class="editing-actions">
+        <button type="button" class="button secondary" data-action="add-category">Add category</button>
+        <button type="button" class="button quiet" data-action="cancel-edit">Cancel</button>
+        <button type="button" class="button primary" data-action="save" id="save-button">Save changes</button>
+      </div>
+    </section>
+    <div class="board" id="board" aria-busy="true">
+      <p class="empty">Loading dashboard…</p>
+    </div>
+  </main>
+  <dialog id="editor-dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="notice" id="notice" role="status" hidden></div>
+</body>
+</html>
